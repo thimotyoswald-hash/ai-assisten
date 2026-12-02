@@ -15,11 +15,9 @@ object ChatSessionRepository {
     private const val KEY_NOTIFICATION_ENABLED = "notification_enabled"
     private const val KEY_IS_TYPING = "is_typing"
     private const val KEY_SESSION_EPOCH = "session_epoch"
-    private const val KEY_CUSTOM_BACKEND_URL = "custom_backend_url"
 
     private const val MAX_STORED_MESSAGES = 20
     private const val MAX_API_HISTORY_MESSAGES = 12
-    private const val PLACEHOLDER_MARKER = "GANTI-DENGAN-URL-VERCEL-ANDA"
 
     private val lock = Any()
 
@@ -183,25 +181,12 @@ object ChatSessionRepository {
             .commit()
     }
 
-    fun getBackendUrl(context: Context): String = synchronized(lock) {
-        val custom = prefs(context).getString(KEY_CUSTOM_BACKEND_URL, null)?.trim().orEmpty()
-        custom.ifEmpty { BuildConfig.BACKEND_URL }
-    }
+    fun getApiKey(): String = BuildConfig.GEMINI_API_KEY.trim()
 
-    fun setCustomBackendUrl(context: Context, url: String?) = synchronized(lock) {
-        val cleaned = url?.trim().orEmpty()
-        val editor = prefs(context).edit()
-        if (cleaned.isEmpty()) {
-            editor.remove(KEY_CUSTOM_BACKEND_URL)
-        } else {
-            editor.putString(KEY_CUSTOM_BACKEND_URL, cleaned)
-        }
-        editor.commit()
-    }
+    fun hasApiKey(): Boolean = getApiKey().isNotEmpty()
 
-    fun isPlaceholderBackendUrl(url: String): Boolean {
-        return url.isBlank() || url.contains(PLACEHOLDER_MARKER, ignoreCase = true)
-    }
+    fun getGeminiModel(): String =
+        BuildConfig.GEMINI_MODEL.trim().ifEmpty { "gemini-2.5-pro" }
 
     private fun readMessagesLocked(sp: SharedPreferences): List<ChatMessage> {
         val raw = sp.getString(KEY_MESSAGES, null) ?: return emptyList()

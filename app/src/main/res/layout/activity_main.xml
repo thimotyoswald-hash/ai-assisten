@@ -93,6 +93,20 @@
             android:textStyle="bold" />
     </LinearLayout>
 
+    <!-- Missing Build-Time Secret Notice (only visible if APK was built without GEMINI_API_KEY secret) -->
+    <TextView
+        android:id="@+id/missingKeyNotice"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="12dp"
+        android:layout_marginTop="10dp"
+        android:background="@color/danger_soft"
+        android:padding="12dp"
+        android:text="APK ini di-build tanpa secret GEMINI_API_KEY. Tambahkan API key Google AI Studio ke GitHub Repository Secrets (GEMINI_API_KEY) lalu build ulang APK."
+        android:textColor="@color/danger_text"
+        android:textSize="12sp"
+        android:visibility="gone" />
+
     <!-- Command Guide & Quick Controls Card -->
     <LinearLayout
         android:layout_width="match_parent"
@@ -145,76 +159,6 @@
                 android:textColor="@color/text_primary"
                 android:textSize="12sp"
                 android:textStyle="bold" />
-        </LinearLayout>
-
-        <TextView
-            android:id="@+id/toggleUrlSettingsButton"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
-            android:minHeight="48dp"
-            android:gravity="center_vertical"
-            android:text="@string/btn_settings_url"
-            android:textColor="@color/accent_primary"
-            android:textSize="12sp"
-            android:textStyle="bold" />
-
-        <LinearLayout
-            android:id="@+id/backendPanel"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
-            android:orientation="vertical"
-            android:visibility="gone">
-
-            <EditText
-                android:id="@+id/backendUrlInput"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:background="@drawable/bg_input_field"
-                android:hint="@string/url_hint"
-                android:inputType="textUri"
-                android:minHeight="48dp"
-                android:paddingHorizontal="12dp"
-                android:paddingVertical="10dp"
-                android:singleLine="true"
-                android:textColor="@color/text_primary"
-                android:textColorHint="@color/text_secondary"
-                android:textSize="13sp" />
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:orientation="horizontal">
-
-                <Button
-                    android:id="@+id/saveUrlButton"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginEnd="6dp"
-                    android:layout_weight="1"
-                    android:background="@drawable/bg_button_primary"
-                    android:minHeight="48dp"
-                    android:text="@string/btn_save_url"
-                    android:textAllCaps="false"
-                    android:textColor="@color/text_on_primary"
-                    android:textSize="12sp"
-                    android:textStyle="bold" />
-
-                <Button
-                    android:id="@+id/resetUrlButton"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="6dp"
-                    android:layout_weight="1"
-                    android:background="@drawable/bg_button_secondary"
-                    android:minHeight="48dp"
-                    android:text="@string/btn_reset_url"
-                    android:textAllCaps="false"
-                    android:textColor="@color/text_primary"
-                    android:textSize="12sp" />
-            </LinearLayout>
         </LinearLayout>
     </LinearLayout>
 

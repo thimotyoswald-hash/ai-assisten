@@ -1,7 +1,0 @@
-{
-  "name": "teman-ai-proxy",
-  "version": "1.0.0",
-  "private": true,
-  "type": "module",
-  "description": "Backend proxy ringan untuk aplikasi Android Teman AI menggunakan Vertex AI Express Mode"
-}

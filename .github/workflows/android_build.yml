@@ -37,7 +37,18 @@ jobs:
           gradle-version: '8.7'
           validate-wrappers: false
 
+      - name: Verify GEMINI_API_KEY secret
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          if [ -z "$GEMINI_API_KEY" ]; then
+            echo "::warning::Secret GEMINI_API_KEY belum diisi di GitHub Repository Secrets. APK tetap di-build, tetapi belum bisa menjawab chat sebelum secret ditambahkan."
+          fi
+
       - name: Build Debug APK
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
         run: gradle assembleDebug
 
       - name: Upload Debug APK Artifact

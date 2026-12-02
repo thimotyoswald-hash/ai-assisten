@@ -7,7 +7,6 @@ import androidx.work.ExistingWorkPolicy
 import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
-import com.temanai.assistant.BuildConfig
 import com.temanai.assistant.data.ChatSessionRepository
 import com.temanai.assistant.network.AiApiClient
 import com.temanai.assistant.network.AiResponse
@@ -31,9 +30,9 @@ class AiReplyWorker(
             return Result.success()
         }
 
-        val backendUrl = ChatSessionRepository.getBackendUrl(appContext)
-        if (ChatSessionRepository.isPlaceholderBackendUrl(backendUrl)) {
-            val setupMessage = "URL backend Vercel belum diisi nih. Deploy folder api/chat.js ke Vercel, lalu isi URL-nya lewat tombol 'Atur URL Backend' atau di app/build.gradle.kts (BACKEND_URL)."
+        val apiKey = ChatSessionRepository.getApiKey()
+        if (apiKey.isEmpty()) {
+            val setupMessage = "API key GEMINI_API_KEY belum disuntikkan saat build APK. Tambahkan secret GEMINI_API_KEY di GitHub Repository Settings lalu jalankan ulang workflow build APK."
             val updated = ChatSessionRepository.appendModelMessageIfSameEpoch(
                 appContext,
                 setupMessage,
@@ -45,9 +44,10 @@ class AiReplyWorker(
             return Result.success()
         }
 
+        val model = ChatSessionRepository.getGeminiModel()
         val history = ChatSessionRepository.getRecentMessagesForApi(appContext)
         val replyText = withContext(Dispatchers.IO) {
-            when (val response = AiApiClient.sendChat(backendUrl, history)) {
+            when (val response = AiApiClient.sendChat(apiKey, model, history)) {
                 is AiResponse.Success -> response.reply
                 is AiResponse.Failure -> response.message
             }
@@ -68,7 +68,6 @@ class AiReplyWorker(
     }
 
     companion object {
-        const val DEFAULT_BACKEND_URL = BuildConfig.BACKEND_URL
         private const val WORK_NAME = "teman_ai_reply_work"
         private const val KEY_SESSION_EPOCH = "key_session_epoch"
 

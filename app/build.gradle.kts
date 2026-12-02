@@ -3,6 +3,26 @@ plugins {
     id("org.jetbrains.kotlin.android")
 }
 
+fun readConfigSecret(key: String): String {
+    val envValue = System.getenv(key)?.trim().orEmpty()
+    if (envValue.isNotEmpty()) return envValue
+
+    val localPropsFile = rootProject.file("local.properties")
+    if (localPropsFile.exists()) {
+        val props = java.util.Properties()
+        localPropsFile.inputStream().use { props.load(it) }
+        val propValue = props.getProperty(key)?.trim().orEmpty()
+        if (propValue.isNotEmpty()) return propValue
+    }
+    return ""
+}
+
+fun escapeForBuildConfig(value: String): String {
+    return value
+        .replace("\\", "\\\\")
+        .replace("\"", "\\\"")
+}
+
 android {
     namespace = "com.temanai.assistant"
     compileSdk = 35
@@ -14,13 +34,15 @@ android {
         versionCode = 1
         versionName = "1.0.0"
 
-        // Ganti placeholder URL ini dengan domain Vercel Anda setelah deploy api/chat.js.
-        // URL juga bisa diubah langsung dari menu pengaturan di dalam aplikasi.
-        buildConfigField(
-            "String",
-            "BACKEND_URL",
-            "\"https://GANTI-DENGAN-URL-VERCEL-ANDA.vercel.app/api/chat\""
+        // Token Google AI Studio disuntikkan saat cloud build via GitHub Secrets (GEMINI_API_KEY)
+        // atau local.properties, sehingga tidak pernah di-hardcode di kode sumber.
+        val geminiApiKey = escapeForBuildConfig(readConfigSecret("GEMINI_API_KEY"))
+        val geminiModel = escapeForBuildConfig(
+            readConfigSecret("GEMINI_MODEL").ifEmpty { "gemini-2.5-pro" }
         )
+
+        buildConfigField("String", "GEMINI_API_KEY", "\"$geminiApiKey\"")
+        buildConfigField("String", "GEMINI_MODEL", "\"$geminiModel\"")
     }
 
     buildTypes {

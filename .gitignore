@@ -20,13 +20,8 @@ local.properties
 *.jks
 *.keystore
 
-# Node & Vercel
-node_modules/
-.vercel/
+# Secrets & OS junk
 .env
 .env.*
-!.env.example
-
-# OS junk
 .DS_Store
 Thumbs.db

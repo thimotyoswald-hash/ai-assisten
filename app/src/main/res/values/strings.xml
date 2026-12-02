@@ -7,10 +7,6 @@
     <string name="btn_activate_111">Munculkan Notifikasi (111)</string>
     <string name="btn_close_222">Tutup Sesi (222)</string>
     <string name="btn_grant_notif">Izinkan Notifikasi</string>
-    <string name="btn_settings_url">Atur URL Backend</string>
-    <string name="btn_save_url">Simpan URL</string>
-    <string name="btn_reset_url">Reset Default</string>
-    <string name="url_hint">https://nama-project.vercel.app/api/chat</string>
     <string name="notification_channel_name">Obrolan Teman AI</string>
     <string name="notification_channel_desc">Notifikasi chat interaktif untuk ngobrol langsung dengan Teman AI</string>
     <string name="notification_conversation_title">Teman AI</string>

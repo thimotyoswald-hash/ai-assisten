@@ -2,7 +2,6 @@ package com.temanai.assistant
 
 import android.Manifest
 import android.content.SharedPreferences
-import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.view.View
@@ -29,13 +28,9 @@ class MainActivity : AppCompatActivity() {
     private lateinit var statusBadge: TextView
     private lateinit var permissionCard: LinearLayout
     private lateinit var grantPermissionButton: Button
+    private lateinit var missingKeyNotice: TextView
     private lateinit var activate111Button: Button
     private lateinit var close222Button: Button
-    private lateinit var toggleUrlSettingsButton: TextView
-    private lateinit var backendPanel: LinearLayout
-    private lateinit var backendUrlInput: EditText
-    private lateinit var saveUrlButton: Button
-    private lateinit var resetUrlButton: Button
     private lateinit var chatRecyclerView: RecyclerView
     private lateinit var emptyStateText: TextView
     private lateinit var typingIndicatorText: TextView
@@ -80,8 +75,6 @@ class MainActivity : AppCompatActivity() {
         setupInsets()
         setupRecyclerView()
         setupListeners()
-
-        backendUrlInput.setText(ChatSessionRepository.getBackendUrl(this))
         refreshUi()
     }
 
@@ -100,13 +93,9 @@ class MainActivity : AppCompatActivity() {
         statusBadge = findViewById(R.id.statusBadge)
         permissionCard = findViewById(R.id.permissionCard)
         grantPermissionButton = findViewById(R.id.grantPermissionButton)
+        missingKeyNotice = findViewById(R.id.missingKeyNotice)
         activate111Button = findViewById(R.id.activate111Button)
         close222Button = findViewById(R.id.close222Button)
-        toggleUrlSettingsButton = findViewById(R.id.toggleUrlSettingsButton)
-        backendPanel = findViewById(R.id.backendPanel)
-        backendUrlInput = findViewById(R.id.backendUrlInput)
-        saveUrlButton = findViewById(R.id.saveUrlButton)
-        resetUrlButton = findViewById(R.id.resetUrlButton)
         chatRecyclerView = findViewById(R.id.chatRecyclerView)
         emptyStateText = findViewById(R.id.emptyStateText)
         typingIndicatorText = findViewById(R.id.typingIndicatorText)
@@ -163,26 +152,6 @@ class MainActivity : AppCompatActivity() {
 
         grantPermissionButton.setOnClickListener {
             requestNotificationPermission(activateAfterGrant = false)
-        }
-
-        toggleUrlSettingsButton.setOnClickListener {
-            backendPanel.visibility = if (backendPanel.visibility == View.VISIBLE) {
-                View.GONE
-            } else {
-                backendUrlInput.setText(ChatSessionRepository.getBackendUrl(this))
-                View.VISIBLE
-            }
-        }
-
-        saveUrlButton.setOnClickListener {
-            saveBackendUrl()
-        }
-
-        resetUrlButton.setOnClickListener {
-            ChatSessionRepository.setCustomBackendUrl(this, null)
-            backendUrlInput.setText(BuildConfig.BACKEND_URL)
-            refreshUi()
-            Toast.makeText(this, "URL backend dikembalikan ke default BuildConfig.", Toast.LENGTH_SHORT).show()
         }
     }
 
@@ -253,40 +222,10 @@ class MainActivity : AppCompatActivity() {
         ).show()
     }
 
-    private fun saveBackendUrl() {
-        val raw = backendUrlInput.text?.toString()?.trim().orEmpty()
-        if (!raw.startsWith("https://", ignoreCase = true)) {
-            Toast.makeText(
-                this,
-                "Gunakan URL HTTPS yang valid (contoh: https://nama-project.vercel.app/api/chat).",
-                Toast.LENGTH_LONG
-            ).show()
-            return
-        }
-
-        val parsed = Uri.parse(raw)
-        val host = parsed.host.orEmpty()
-        if (host.isEmpty()) {
-            Toast.makeText(this, "Host URL tidak valid.", Toast.LENGTH_SHORT).show()
-            return
-        }
-
-        val normalizedUrl = if (parsed.path.isNullOrBlank() || parsed.path == "/") {
-            parsed.buildUpon().path("/api/chat").build().toString()
-        } else {
-            raw
-        }
-
-        ChatSessionRepository.setCustomBackendUrl(this, normalizedUrl)
-        backendUrlInput.setText(normalizedUrl)
-        backendPanel.visibility = View.GONE
-        refreshUi()
-        Toast.makeText(this, "URL backend tersimpan.", Toast.LENGTH_SHORT).show()
-    }
-
     private fun refreshUi() {
         val hasPermission = ChatNotificationHelper.hasNotificationPermission(this)
         permissionCard.visibility = if (hasPermission) View.GONE else View.VISIBLE
+        missingKeyNotice.visibility = if (ChatSessionRepository.hasApiKey()) View.GONE else View.VISIBLE
 
         val messages = ChatSessionRepository.getMessages(this)
         val isTyping = ChatSessionRepository.isTyping(this)
@@ -310,13 +249,6 @@ class MainActivity : AppCompatActivity() {
             isNotifActive -> "Notifikasi Aktif"
             isSessionActive -> "Sesi Aktif"
             else -> "Siap"
-        }
-
-        val currentUrl = ChatSessionRepository.getBackendUrl(this)
-        toggleUrlSettingsButton.text = if (ChatSessionRepository.isPlaceholderBackendUrl(currentUrl)) {
-            "Atur URL Backend (Belum Diisi)"
-        } else {
-            getString(R.string.btn_settings_url)
         }
     }
 }
