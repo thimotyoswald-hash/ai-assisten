@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg_screen">#F5F7F6</color>
+    <color name="bg_surface">#FFFFFF</color>
+    <color name="bg_surface_alt">#EBF2EF</color>
+    <color name="bg_bubble_user">#0F766E</color>
+    <color name="bg_bubble_bot">#FFFFFF</color>
+    <color name="border_subtle">#D8E2DE</color>
+
+    <color name="text_primary">#111C19</color>
+    <color name="text_secondary">#4C5E58</color>
+    <color name="text_on_user_bubble">#FFFFFF</color>
+    <color name="text_on_primary">#FFFFFF</color>
+
+    <color name="accent_primary">#0F766E</color>
+    <color name="accent_primary_dark">#0B5852</color>
+    <color name="accent_soft">#D7F0EA</color>
+    <color name="accent_soft_text">#0B5852</color>
+    <color name="danger_soft">#FDE8E8</color>
+    <color name="danger_text">#9B1C1C</color>
+    <color name="warning_soft">#FEF3C7</color>
+    <color name="warning_text">#92400E</color>
+
+    <color name="ic_launcher_background">#0F766E</color>
+</resources>

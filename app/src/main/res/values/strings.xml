@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Teman AI</string>
+    <string name="app_subtitle">Teman ngobrol santai, langsung dari bar notifikasi</string>
+    <string name="command_hint">Ketik 111, 222, atau langsung ngobrol…</string>
+    <string name="send_button">Kirim</string>
+    <string name="btn_activate_111">Munculkan Notifikasi (111)</string>
+    <string name="btn_close_222">Tutup Sesi (222)</string>
+    <string name="btn_grant_notif">Izinkan Notifikasi</string>
+    <string name="btn_settings_url">Atur URL Backend</string>
+    <string name="btn_save_url">Simpan URL</string>
+    <string name="btn_reset_url">Reset Default</string>
+    <string name="url_hint">https://nama-project.vercel.app/api/chat</string>
+    <string name="notification_channel_name">Obrolan Teman AI</string>
+    <string name="notification_channel_desc">Notifikasi chat interaktif untuk ngobrol langsung dengan Teman AI</string>
+    <string name="notification_conversation_title">Teman AI</string>
+    <string name="notification_typing_status">Sedang mengetik…</string>
+    <string name="notification_reply_hint">Balas ke Teman AI (ketik 222 untuk tutup)…</string>
+    <string name="notification_reply_action">Balas</string>
+    <string name="notification_close_action">Tutup (222)</string>
+    <string name="user_display_name">Kamu</string>
+</resources>

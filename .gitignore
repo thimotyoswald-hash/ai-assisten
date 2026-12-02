@@ -1,0 +1,32 @@
+# Gradle & Android build artifacts
+.gradle/
+build/
+app/build/
+captures/
+.navigation/
+output.json
+*.apk
+*.ap_
+*.aab
+*.dex
+*.class
+
+# Local machine & IDE config
+local.properties
+.idea/
+*.iml
+.cxx/
+.externalNativeBuild/
+*.jks
+*.keystore
+
+# Node & Vercel
+node_modules/
+.vercel/
+.env
+.env.*
+!.env.example
+
+# OS junk
+.DS_Store
+Thumbs.db
